@@ -1,3 +1,37 @@
 <resources>
-    <string name="app_name">LocalLlmChat</string>
+    <string name="app_name">Local LLM Chat</string>
+
+    <!-- Models Screen -->
+    <string name="models_screen_title">Select Model</string>
+    <string name="download_model">Download model</string>
+    <string name="cancel_download">Cancel download</string>
+    <string name="delete_model">Delete model</string>
+    <string name="retry_download">Retry download</string>
+    <string name="model_selected">Model selected</string>
+    <string name="open_huggingface">Open on HuggingFace</string>
+
+    <!-- Chat Screen -->
+    <string name="chat_screen_title">Chat</string>
+    <string name="type_message">Type a message…</string>
+    <string name="send_message">Send message</string>
+    <string name="stop_generation">Stop generation</string>
+    <string name="navigate_back">Go back</string>
+    <string name="loading_model">Loading model…</string>
+    <string name="settings">Settings</string>
+
+    <!-- Settings -->
+    <string name="temperature_label">Temperature: %1$s</string>
+    <string name="max_tokens_label">Max tokens: %1$d (read-only)</string>
+
+    <!-- HuggingFace Token -->
+    <string name="hf_token_button">HuggingFace token</string>
+    <string name="hf_token_dialog_title">HuggingFace Access Token</string>
+    <string name="hf_token_dialog_message">Models require a HuggingFace account. Create an Access Token at huggingface.co/settings/tokens and paste it here.</string>
+    <string name="hf_token_hint">hf_...</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Notifications -->
+    <string name="notification_downloading_model">Downloading model…</string>
+    <string name="notification_channel_download">Model Downloads</string>
 </resources>

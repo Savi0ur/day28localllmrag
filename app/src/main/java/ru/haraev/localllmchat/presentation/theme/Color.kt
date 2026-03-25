@@ -1,4 +1,4 @@
-package ru.haraev.localllmchat.ui.theme
+package ru.haraev.localllmchat.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
