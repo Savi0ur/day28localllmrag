@@ -9,10 +9,14 @@ import ru.haraev.localllmchat.data.local.HfTokenManager
 import ru.haraev.localllmchat.data.local.ModelFileManager
 import ru.haraev.localllmchat.data.remote.ModelConfig
 import ru.haraev.localllmchat.data.remote.ModelDownloader
+import ru.haraev.localllmchat.data.rag.OnDeviceTextEmbedder
+import ru.haraev.localllmchat.data.rag.RagIndex
 import ru.haraev.localllmchat.data.repository.ChatRepositoryImpl
 import ru.haraev.localllmchat.data.repository.ModelRepositoryImpl
+import ru.haraev.localllmchat.data.repository.RagRepositoryImpl
 import ru.haraev.localllmchat.domain.repository.ChatRepository
 import ru.haraev.localllmchat.domain.repository.ModelRepository
+import ru.haraev.localllmchat.domain.repository.RagRepository
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -76,5 +80,26 @@ object AppModule {
         inferenceEngine: MediaPipeInferenceEngine
     ): ChatRepository {
         return ChatRepositoryImpl(inferenceEngine)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRagIndex(@ApplicationContext context: Context): RagIndex {
+        return RagIndex(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideOnDeviceTextEmbedder(@ApplicationContext context: Context): OnDeviceTextEmbedder {
+        return OnDeviceTextEmbedder(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRagRepository(
+        ragIndex: RagIndex,
+        textEmbedder: OnDeviceTextEmbedder
+    ): RagRepository {
+        return RagRepositoryImpl(ragIndex, textEmbedder)
     }
 }

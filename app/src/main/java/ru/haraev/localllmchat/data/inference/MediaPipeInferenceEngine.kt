@@ -32,8 +32,8 @@ class MediaPipeInferenceEngine(
         val inference = llmInference ?: throw IllegalStateException("Model not loaded")
         val sessionOptions = LlmInferenceSession.LlmInferenceSessionOptions.builder()
             .setTemperature(temperature)
-            .setTopK(40)
-            .setTopP(0.95f)
+            .setTopK(20)
+            .setTopP(0.9f)
             .build()
         session = LlmInferenceSession.createFromOptions(inference, sessionOptions)
     }

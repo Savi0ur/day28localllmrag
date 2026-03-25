@@ -103,15 +103,18 @@ class ChatViewModel @Inject constructor(
 
         generationJob = viewModelScope.launch {
             try {
+                val ragResult = sendMessageUseCase.execute(text)
+                val sources = ragResult.sources
                 val responseBuilder = StringBuilder()
-                sendMessageUseCase.execute(text).collect { partialResult ->
+                ragResult.responseFlow.collect { partialResult ->
                     responseBuilder.append(partialResult)
                     _state.update { state ->
                         val updatedMessages = state.messages.toMutableList()
                         val lastIndex = updatedMessages.lastIndex
                         if (lastIndex >= 0) {
                             updatedMessages[lastIndex] = updatedMessages[lastIndex].copy(
-                                content = responseBuilder.toString()
+                                content = responseBuilder.toString(),
+                                sources = sources
                             )
                         }
                         state.copy(messages = updatedMessages)

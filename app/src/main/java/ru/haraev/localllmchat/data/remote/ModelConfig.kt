@@ -29,13 +29,13 @@ class ModelConfig {
                 maxTokens = 1280
             ),
             AvailableModel(
-                id = "gemma2-2b-it-int4",
-                name = "Gemma 2 2B IT (int4)",
-                fileName = "gemma2-2b-it-gpu-int4.bin",
+                id = "gemma2-2b-it-int8",
+                name = "Gemma 2 2B IT (int8)",
+                fileName = "Gemma2-2B-IT_multi-prefill-seq_q8_ekv1280.task",
                 huggingFaceUrl = "https://huggingface.co/litert-community/Gemma2-2B-IT",
-                downloadUrl = "https://huggingface.co/litert-community/Gemma2-2B-IT/resolve/main/gemma2-2b-it-gpu-int4.bin",
-                fileSizeBytes = 1400L * 1024 * 1024,
-                maxTokens = 4096
+                downloadUrl = "https://huggingface.co/litert-community/Gemma2-2B-IT/resolve/main/Gemma2-2B-IT_multi-prefill-seq_q8_ekv1280.task",
+                fileSizeBytes = 2600L * 1024 * 1024,
+                maxTokens = 1280
             )
         )
     }

@@ -19,6 +19,10 @@
     <string name="loading_model">Loading model…</string>
     <string name="settings">Settings</string>
 
+    <!-- RAG Sources -->
+    <string name="rag_badge_label">📖 Ответ из базы знаний (RAG)</string>
+    <string name="rag_sources_label">Источники:</string>
+
     <!-- Settings -->
     <string name="temperature_label">Temperature: %1$s</string>
     <string name="max_tokens_label">Max tokens: %1$d (read-only)</string>

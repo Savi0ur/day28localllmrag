@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlinx.serialization)
 }
 
 android {
@@ -72,6 +73,12 @@ dependencies {
 
     // MediaPipe LLM Inference
     implementation(libs.mediapipe.genai)
+
+    // MediaPipe Text Embedder (for RAG)
+    implementation(libs.mediapipe.text)
+
+    // Kotlinx Serialization (for RAG index)
+    implementation(libs.kotlinx.serialization.json)
 
     // Testing
     testImplementation(libs.junit)
